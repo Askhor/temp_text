@@ -50,7 +50,7 @@ def prnt(string: str, trim_to_width: bool = True):
     _temp_string = True
     if trim_to_width:
         string = _trim_to_terminal_width(string)
-    print(string, end="", flush=True)
+    print(string, end="", flush=True, file=sys.stderr)
 
     if use_write_guards:
         _install_write_guard("stdout")
@@ -68,7 +68,7 @@ def hide():
         _uninstall_write_guard("stdout")
         _uninstall_write_guard("stderr")
 
-    print(colorama.ansi.clear_line() + "\r", end="", flush=True)
+    print(colorama.ansi.clear_line() + "\r", end="", flush=True, file=sys.stderr)
 
 
 atexit.register(hide)
